@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 3 - Coordinated Multi-View Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero card">
+        <h1>Task 3: Coordinated Multi-View Dashboard</h1>
+        <p class="subtitle">
+          Research question: How do population growth trends in major Turkish cities relate to national socio-economic indicators such as unemployment rate, fertility rate, and GDP per capita over time?
+        </p>
+      </header>
+
+      <section class="dashboard-grid" aria-label="Dashboard panels">
+        <article class="card panel" id="map-panel">
+          <h2>Map of Selected Cities</h2>
+          <p class="panel-note">
+            Hover any city marker to highlight its trend in the population chart.
+          </p>
+          <div class="map-wrap">
+            <img src="map.png" alt="Turkey map" class="map-image" />
+            <svg
+              id="turkey-map"
+              class="map-markers-overlay"
+              viewBox="0 0 1000 420"
+              role="img"
+              aria-hidden="true"
+            >
+              <g id="map-city-layer"></g>
+            </svg>
+          </div>
+        </article>
+
+        <article class="card panel" id="city-panel">
+          <h2>City Population Trends</h2>
+          <p class="panel-note">
+            All six cities are shown together for direct visual comparison.
+          </p>
+          <div class="chart-wrap" id="city-chart-wrap">
+            <svg
+              id="city-chart"
+              role="img"
+              aria-label="Line chart of city populations over time"
+            ></svg>
+            <div id="tooltip" class="tooltip" aria-hidden="true"></div>
+          </div>
+          <div id="city-legend" class="legend" aria-label="City legend"></div>
+        </article>
+
+        <article class="card panel" id="indicators-panel">
+          <h2>National Socio-Economic Indicators</h2>
+          <p class="panel-note">
+            National trends are shown separately to compare patterns over time.
+          </p>
+          <div class="indicators-grid">
+            <div class="mini-chart-card">
+              <h3>Unemployment Rate (%)</h3>
+              <svg id="unemployment-chart" class="mini-chart"></svg>
+            </div>
+            <div class="mini-chart-card">
+              <h3>Total Fertility Rate</h3>
+              <svg id="fertility-chart" class="mini-chart"></svg>
+            </div>
+            <div class="mini-chart-card">
+              <h3>GDP per Capita (USD)</h3>
+              <svg id="gdp-chart" class="mini-chart"></svg>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <aside class="card note-card" aria-label="Legend and notes">
+        <h2>Notes</h2>
+        <ul>
+          <li>Population lines are colored by city and coordinated with map markers.</li>
+          <li>Indicator datasets are simplified national values for visualization.</li>
+          <li>This dashboard is designed for visual comparison, not causal proof.</li>
+        </ul>
+      </aside>
+
+      <footer class="footer">
+        <small>
+            Data sources: Turkish Statistical Institute (TÜİK), World Bank.
+        </small>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

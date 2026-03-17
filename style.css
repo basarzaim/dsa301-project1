@@ -1,0 +1,289 @@
+:root {
+  --bg: #f4f7fb;
+  --card-bg: #ffffff;
+  --text: #1f2937;
+  --muted: #5b6473;
+  --border: #d7dfea;
+  --shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+
+  --c-van: #7c3aed;
+  --c-mugla: #0ea5e9;
+  --c-adana: #ef4444;
+  --c-ankara: #f59e0b;
+  --c-istanbul: #10b981;
+  --c-izmir: #3b82f6;
+
+  --space-1: 0.5rem;
+  --space-2: 0.8rem;
+  --space-3: 1rem;
+  --space-4: 1.4rem;
+  --space-5: 2rem;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.hero h1 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.7rem;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.panel {
+  padding: var(--space-4);
+}
+
+#map-panel {
+  grid-column: span 4;
+}
+
+#city-panel {
+  grid-column: span 8;
+}
+
+#indicators-panel {
+  grid-column: span 12;
+}
+
+.panel h2 {
+  margin-top: 0;
+  margin-bottom: var(--space-1);
+  font-size: 1.2rem;
+}
+
+.panel-note {
+  margin-top: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.map-wrap {
+  margin-top: var(--space-3);
+  position: relative;
+  aspect-ratio: 1000 / 420;
+  max-height: 280px;
+}
+
+.map-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.map-markers-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.map-markers-overlay .map-city {
+  pointer-events: auto;
+}
+
+.map-city {
+  cursor: pointer;
+}
+
+.map-city circle {
+  stroke: #ffffff;
+  stroke-width: 2;
+  transition: transform 0.16s ease, opacity 0.15s ease;
+}
+
+.map-city text {
+  font-size: 12px;
+  fill: #253248;
+}
+
+.map-city:hover circle,
+.map-city.active circle {
+  transform: scale(1.18);
+}
+
+.chart-wrap {
+  position: relative;
+}
+
+#city-chart {
+  width: 100%;
+  height: 390px;
+  display: block;
+}
+
+.axis text {
+  font-size: 11px;
+  fill: #4b5563;
+}
+
+.axis path,
+.axis line {
+  stroke: #c4cfde;
+}
+
+.gridline {
+  stroke: #e7edf6;
+  stroke-dasharray: 4 4;
+}
+
+.city-line {
+  fill: none;
+  stroke-width: 2.6;
+  transition: opacity 0.15s ease, stroke-width 0.15s ease;
+}
+
+.city-line.muted,
+.legend-item.muted,
+.map-city.muted {
+  opacity: 0.2;
+}
+
+.city-line.active {
+  stroke-width: 4;
+}
+
+.legend {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.legend-item {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.65rem;
+  background: #f9fbff;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.legend-item:hover {
+  background: #eef4ff;
+  border-color: #b8c9e5;
+}
+
+.legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  min-width: 160px;
+  background: #111827;
+  color: #f8fafc;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 10px));
+  transition: opacity 0.08s linear;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.indicators-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+
+.mini-chart-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: var(--space-2);
+  background: #fbfdff;
+}
+
+.mini-chart-card h3 {
+  margin: 0 0 var(--space-1);
+  font-size: 1rem;
+}
+
+.mini-chart {
+  width: 100%;
+  height: 170px;
+  display: block;
+}
+
+.note-card {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+}
+
+.note-card h2 {
+  margin-top: 0;
+}
+
+.note-card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.footer {
+  margin-top: var(--space-3);
+  color: var(--muted);
+}
+
+@media (max-width: 980px) {
+  #map-panel,
+  #city-panel,
+  #indicators-panel {
+    grid-column: span 12;
+  }
+
+  .indicators-grid {
+    grid-template-columns: 1fr;
+  }
+}
